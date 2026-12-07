@@ -1,0 +1,65 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+/* OS がダークモードのときだけ、チャートと同じ暗い色にする */
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; }
+
+  body {
+    background: #141a17;
+    color: #e3ebe5;
+  }
+
+  .markdown-body {
+    color: #e3ebe5;
+  }
+
+  .markdown-body h1,
+  .markdown-body h2 {
+    border-bottom-color: #2e3a34;
+  }
+
+  .markdown-body a { color: #5cc4a3; }
+
+  .markdown-body hr { background-color: #2e3a34; }
+
+  .markdown-body blockquote {
+    color: #98a69e;
+    border-left-color: #2e3a34;
+  }
+
+  .markdown-body table th,
+  .markdown-body table td {
+    border-color: #2e3a34;
+  }
+
+  .markdown-body table tr {
+    background-color: #141a17;
+    border-top-color: #2e3a34;
+  }
+
+  .markdown-body table tr:nth-child(2n) { background-color: #1b231f; }
+
+  .markdown-body code {
+    background-color: #1b231f;
+    color: #e3ebe5;
+  }
+
+  .markdown-body pre,
+  .markdown-body .highlight pre {
+    background-color: #1b231f;
+    color: #e3ebe5;
+  }
+
+  .markdown-body pre code { background-color: transparent; }
+
+  /* 図は白い地のままなので、角を丸めて浮かないようにする */
+  .markdown-body img {
+    background-color: #ffffff;
+    border-radius: 6px;
+  }
+
+  .footer { color: #98a69e; border-top-color: #2e3a34; }
+}
