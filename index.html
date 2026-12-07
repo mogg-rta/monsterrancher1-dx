@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>モンスターファーム1 DX Any% チャート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* 牧場の暦：1か月を1行にし、4つの週を横に並べる。週の左の色で行動の種類、数字は命中/かしこさだけ */
+:root {
+  --bg: #f4f6f2; --panel: #ffffff; --fg: #1f2a24; --muted: #5f6d65; --line: #d9e0d8;
+  --accent: #2c7a63;
+  --cup: #b5650d; --cup-bg: #fbefe0;
+  --train: #4b57a8; --train-bg: #eceefa;
+  --rest: #8a958e; --mail: #2c7a63;
+  --warn: #a8321f; --warn-bg: #fbe9e5;
+ 
+  --fish: #2a6fa8; --meat: #a8462a;
+  --f-disp: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif;
+  --f-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  --f-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a17; --panel: #1b231f; --fg: #e3ebe5; --muted: #98a69e; --line: #2e3a34;
+    --accent: #5cc4a3; --cup: #f0a54e; --cup-bg: #33261a; --train: #9aa6f2; --train-bg: #23263d;
+    --rest: #7d8a83; --mail: #5cc4a3; --warn: #ff8f7a; --warn-bg: #3a211c; --fish: #7fb8e8; --meat: #e0805f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a17; --panel: #1b231f; --fg: #e3ebe5; --muted: #98a69e; --line: #2e3a34;
+  --accent: #5cc4a3; --cup: #f0a54e; --cup-bg: #33261a; --train: #9aa6f2; --train-bg: #23263d;
+  --rest: #7d8a83; --mail: #5cc4a3; --warn: #ff8f7a; --warn-bg: #3a211c; --fish: #7fb8e8; --meat: #e0805f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 14px; line-height: 1.5; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 16px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-family: var(--f-disp); font-weight: 700; font-size: 1.45rem; margin: 0 0 2px; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0 0 12px; font-size: 13px; }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin: 0 0 12px; }
+.box { padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.box h2 { font-family: var(--f-disp); font-size: 1rem; margin: 0 0 4px; }
+.box h2 ~ h2 { margin-top: 10px; }
+.cds table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.cds th, .cds td { padding: 3px 6px; text-align: left; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.cds th { font-size: 11px; font-weight: 500; color: var(--muted); }
+.cds ol { margin: 0; padding-left: 1.4em; font-size: 13px; }
+.cds li { margin: 1px 0; }
+.cds .reset { margin: 6px 0 0; background: var(--warn-bg); color: var(--warn); border-radius: 6px; padding: 4px 10px; font-size: 13px; }
+.facts { margin: 0; display: grid; gap: 6px; }
+.facts div { min-width: 0; }
+.facts dt { font-size: 11px; letter-spacing: .06em; color: var(--muted); }
+.facts dd { margin: 0; font-size: 13px; }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 6px;
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.legend .nk::before { content: none; }
+.legend { display: flex; gap: 12px; margin-left: auto; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; background: var(--c); }
+.tbl { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; margin-top: 8px; }
+table.cal { border-collapse: collapse; width: 100%; min-width: 720px; table-layout: fixed; }
+.cal col.m { width: 74px; }
+.cal th { font-size: 11px; font-weight: 500; letter-spacing: .05em; color: var(--muted); padding: 4px 8px; text-align: left; border-bottom: 1px solid var(--line); }
+.cal td { padding: 4px 8px; vertical-align: top; border-bottom: 1px solid var(--line); }
+.cal td.mo { font-family: var(--f-num); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.cal td.mo b { display: block; font-family: var(--f-disp); font-size: 14px; color: var(--fg); }
+.cal tr.y1 td { border-top: 2px solid var(--muted); }
+td.wk { border-left: 4px solid var(--kind); }
+td.k-mail { --kind: var(--mail); }
+td.k-rest { --kind: var(--rest); color: var(--muted); }
+td.k-train { --kind: var(--train); background: var(--train-bg); }
+td.k-cup { --kind: var(--cup); background: var(--cup-bg); }
+.act { font-weight: 500; }
+td.k-cup .act { font-weight: 700; }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--muted); margin-left: 6px; white-space: nowrap; }
+td.k-cup .num { color: var(--fg); }
+.tags { display: flex; flex-wrap: wrap; gap: 2px 4px; margin-top: 2px; }
+.tag { font-size: 11px; line-height: 1.4; padding: 0 6px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--panel); }
+.tag.learn { color: var(--train); border-color: var(--train); }
+.goals { margin: 0 0 12px; }
+.goals td.t { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+.tag.feed { color: var(--accent); border-color: var(--accent); }
+.tag.feed.fish { color: var(--fish); border-color: var(--fish); }
+.tag.feed.meat { color: var(--panel); background: var(--meat); border-color: var(--meat); font-weight: 600; }
+.tag.yn { color: var(--warn); border-color: var(--warn); }
+.tag.risk { color: var(--warn); background: var(--warn-bg); border-color: var(--warn); font-weight: 600; }
+.pct { font-family: var(--f-num); font-weight: 700; margin-left: 6px; }
+.pct.low { color: var(--warn); }
+tr.detail td { background: var(--panel); padding: 4px 8px 8px; font-size: 12px; }
+tr.detail td.dl { font-size: 11px; letter-spacing: .05em; color: var(--cup); text-align: right; }
+.note { display: inline-block; background: var(--warn-bg); color: var(--warn); border-radius: 6px; padding: 2px 8px; margin: 0 0 0 10px; }
+.opp { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2px 16px; }
+.opp li { display: flex; gap: 8px; align-items: baseline; min-width: 0; border-bottom: 1px dotted var(--line); padding: 1px 0; }
+.opp .no { flex: 0 0 auto; font-family: var(--f-num); color: var(--muted); }
+.opp .on { flex: 0 0 auto; }
+.opp .ot { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
+.opp .ot.sp { color: var(--warn); }
+.opp .pct { margin-left: auto; font-weight: 500; }
+.opp .st { flex: 0 0 auto; font-size: 11px; line-height: 1.5; padding: 0 6px; border-radius: 999px; font-weight: 600; }
+.opp .st.wait { color: var(--train); background: var(--train-bg); border: 1px solid var(--train); }
+.opp .st.spm { color: var(--warn); background: var(--warn-bg); border: 1px solid var(--warn); }
+.opp .st.go { color: var(--cup); background: var(--cup-bg); border: 1px solid var(--cup); }
+.foot { color: var(--muted); font-size: 12px; margin-top: 14px; }
+@media (max-width: 760px) { .top { grid-template-columns: minmax(0, 1fr); }
+.legend { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <h1 id="ttl">モンスターファーム1 DX Any% チャート（ピンクジャム）</h1>
+  <p class="sub" id="sub"></p>
+  <section class="box cds goals" id="goals" hidden>
+    <h2>目標タイム</h2>
+    <table><thead><tr><th>区切り</th><th>日付</th><th>目標</th><th>区間</th></tr></thead><tbody id="goals-body"></tbody></table>
+  </section>
+  <div class="top">
+    <section class="box cds">
+      <h2>最初に出す CD（英語版、1000年4月1週）</h2>
+      <table>
+        <thead><tr><th>モンスター</th><th>曲名</th><th>歌手名</th></tr></thead>
+        <tbody>
+          <tr><td>メダマゼリー</td><td>OK, You're Right</td><td>50 Cent</td></tr>
+          <tr><td>ピクシー</td><td>Love</td><td>The Beatles</td></tr>
+          <tr><td>ブルーフラワー</td><td>The Best Of Return To Forever</td><td>Return To Forever</td></tr>
+        </tbody>
+      </table>
+      <h2>合体（1000年4月1週、1回 500G）</h2>
+      <ol>
+        <li>メダマゼリー・ピクシー・ブルーフラワーを出して冬眠させる</li>
+        <li>ピクシー × ブルーフラワー → リーフ</li>
+        <li>メダマゼリー × リーフ → ピンクジャム</li>
+      </ol>
+      <p>成功：ピンクジャムができて、ゾウの水を覚えている</p>
+      <p class="reset">失敗したら再走</p>
+    </section>
+    <section class="box">
+      <h2>決まりごと</h2>
+      <dl class="facts" id="facts"></dl>
+    </section>
+  </div>
+  <div class="bar">
+    <div class="legend">
+      <span style="--c: var(--cup)">大会</span><span style="--c: var(--train)">修行</span>
+      <span style="--c: var(--mail)">郵便</span><span style="--c: var(--rest)">休養</span><span class="nk">数字は 命中/かしこさ（その週のあとの見込み）</span>
+    </div>
+  </div>
+  <div class="tbl"><table class="cal">
+    <colgroup><col class="m"><col><col><col><col></colgroup>
+    <thead><tr><th>月</th><th>1週</th><th>2週</th><th>3週</th><th>4週</th></tr></thead>
+    <tbody id="cal"></tbody>
+  </table></div>
+</div>
+
+<script>
+const DATA = {"meta": {"name": "ピンクジャム", "disc": "固定", "nopraise": ["E", "D", "C"], "pre": 11, "allp": 26.0, "meat_from": "1000/8/1", "fish_from": "1002/3/1", "fish_months": ["1001/8", "1001/9"], "fuse_goal": "1:40", "main_tech": "ゾウの水", "mail": 45, "tries": [["E", 1.0], ["D", 1.0], ["C", 1.3], ["B", 1.1], ["A", 1.1], ["S", 1.6], ["DOG", 1.4], ["ASB", 1.1], ["MOB", 1.0], ["GMC", 1.0]], "start": {"H": 240, "A": 227, "life": 131, "dfn": 100, "eva": 230, "pow": 80}, "src": "", "mochi": null, "rest_stress": null}, "rows": [{"w": 0, "y": 1000, "m": 4, "k": 1, "H": 243, "A": 234, "dfn": 98, "fat": 33, "st": 8, "sp": 0, "fe": 2, "money": 1989, "kind": "mail", "act": "郵便", "feed": "サカナもどき"}, {"w": 1, "y": 1000, "m": 4, "k": 2, "H": 246, "A": 241, "dfn": 95, "fat": 66, "st": 16, "sp": 1, "fe": 3, "money": 2078, "kind": "mail", "act": "郵便"}, {"w": 2, "y": 1000, "m": 4, "k": 3, "H": 246, "A": 241, "dfn": 95, "fat": 11, "st": 8, "sp": 1, "fe": 4, "money": 2078, "kind": "rest", "act": "休養"}, {"w": 3, "y": 1000, "m": 4, "k": 4, "H": 249, "A": 249, "dfn": 93, "fat": 44, "st": 16, "sp": 1, "fe": 6, "money": 2169, "kind": "mail", "act": "郵便"}, {"w": 4, "y": 1000, "m": 5, "k": 1, "H": 252, "A": 256, "dfn": 90, "fat": 77, "st": 24, "sp": 2, "fe": 7, "money": 2161, "kind": "mail", "act": "郵便", "feed": "サカナもどき"}, {"w": 5, "y": 1000, "m": 5, "k": 2, "H": 252, "A": 256, "dfn": 90, "fat": 22, "st": 16, "sp": 2, "fe": 8, "money": 2161, "kind": "rest", "act": "休養"}, {"w": 6, "y": 1000, "m": 5, "k": 3, "H": 255, "A": 263, "dfn": 88, "fat": 55, "st": 24, "sp": 3, "fe": 10, "money": 2256, "kind": "mail", "act": "郵便"}, {"w": 7, "y": 1000, "m": 5, "k": 4, "H": 255, "A": 263, "dfn": 88, "fat": 0, "st": 16, "sp": 5, "fe": 10, "money": 2256, "kind": "rest", "act": "休養"}, {"w": 8, "y": 1000, "m": 6, "k": 1, "H": 258, "A": 271, "dfn": 85, "fat": 33, "st": 24, "sp": 5, "fe": 12, "money": 2252, "kind": "mail", "act": "郵便", "feed": "サカナもどき"}, {"w": 9, "y": 1000, "m": 6, "k": 2, "H": 262, "A": 279, "dfn": 83, "fat": 66, "st": 32, "sp": 6, "fe": 13, "money": 2349, "kind": "mail", "act": "郵便"}, {"w": 10, "y": 1000, "m": 6, "k": 3, "H": 262, "A": 279, "dfn": 83, "fat": 11, "st": 24, "sp": 6, "fe": 14, "money": 2349, "kind": "rest", "act": "休養"}, {"w": 11, "y": 1000, "m": 6, "k": 4, "H": 265, "A": 287, "dfn": 80, "fat": 44, "st": 32, "sp": 7, "fe": 16, "money": 2449, "kind": "mail", "act": "郵便"}, {"w": 12, "y": 1000, "m": 7, "k": 1, "H": 269, "A": 296, "dfn": 77, "fat": 77, "st": 40, "sp": 7, "fe": 17, "money": 2460, "kind": "mail", "act": "郵便", "feed": "サカナもどき"}, {"w": 13, "y": 1000, "m": 7, "k": 2, "H": 269, "A": 296, "dfn": 77, "fat": 22, "st": 32, "sp": 7, "fe": 18, "money": 2460, "kind": "rest", "act": "休養"}, {"w": 14, "y": 1000, "m": 7, "k": 3, "H": 273, "A": 306, "dfn": 74, "fat": 55, "st": 41, "sp": 8, "fe": 19, "money": 2582, "kind": "mail", "act": "郵便"}, {"w": 15, "y": 1000, "m": 7, "k": 4, "H": 273, "A": 306, "dfn": 74, "fat": 0, "st": 34, "sp": 10, "fe": 19, "money": 2582, "kind": "rest", "act": "休養"}, {"w": 16, "y": 1000, "m": 8, "k": 1, "H": 278, "A": 317, "dfn": 71, "fat": 33, "st": 32, "sp": 14, "fe": 21, "money": 2403, "kind": "mail", "act": "郵便", "feed": "ニクもどき"}, {"w": 17, "y": 1000, "m": 8, "k": 2, "H": 282, "A": 327, "dfn": 67, "fat": 66, "st": 40, "sp": 14, "fe": 22, "money": 2527, "kind": "mail", "act": "郵便"}, {"w": 18, "y": 1000, "m": 8, "k": 3, "H": 282, "A": 327, "dfn": 67, "fat": 11, "st": 32, "sp": 14, "fe": 23, "money": 2527, "kind": "rest", "act": "休養"}, {"w": 19, "y": 1000, "m": 8, "k": 4, "H": 287, "A": 338, "dfn": 64, "fat": 44, "st": 41, "sp": 15, "fe": 24, "money": 2653, "kind": "mail", "act": "郵便"}, {"w": 20, "y": 1000, "m": 9, "k": 1, "H": 291, "A": 349, "dfn": 61, "fat": 77, "st": 39, "sp": 19, "fe": 25, "money": 2479, "kind": "mail", "act": "郵便", "feed": "ニクもどき"}, {"w": 21, "y": 1000, "m": 9, "k": 2, "H": 291, "A": 349, "dfn": 61, "fat": 22, "st": 31, "sp": 19, "fe": 26, "money": 2479, "kind": "rest", "act": "休養"}, {"w": 22, "y": 1000, "m": 9, "k": 3, "H": 296, "A": 360, "dfn": 57, "fat": 55, "st": 39, "sp": 19, "fe": 27, "money": 2607, "kind": "mail", "act": "郵便"}, {"w": 23, "y": 1000, "m": 9, "k": 4, "H": 296, "A": 360, "dfn": 57, "fat": 85, "st": 4, "sp": 18, "fe": 33, "money": 3407, "kind": "cup", "act": "E 公式", "key": "E", "p": 90, "note": "", "goal": "5:40", "opp": [{"n": "ツノマル", "t": "", "h": 69, "sp": false, "s": "前に出る"}, {"n": "デトナレックス", "t": "", "h": 69, "sp": false, "s": "前に出る"}, {"n": "マスタード", "t": "", "h": 73, "sp": false, "s": "前に出る"}], "yn": ["優勝したらほめない"]}, {"w": 24, "y": 1000, "m": 10, "k": 1, "H": 296, "A": 360, "dfn": 57, "fat": 30, "st": 0, "sp": 21, "fe": 34, "money": 3107, "kind": "rest", "act": "休養", "feed": "ニクもどき"}, {"w": 25, "y": 1000, "m": 10, "k": 2, "H": 301, "A": 372, "dfn": 54, "fat": 63, "st": 9, "sp": 22, "fe": 35, "money": 3244, "kind": "mail", "act": "郵便"}, {"w": 26, "y": 1000, "m": 10, "k": 3, "H": 301, "A": 372, "dfn": 54, "fat": 8, "st": 2, "sp": 22, "fe": 36, "money": 3244, "kind": "rest", "act": "休養"}, {"w": 27, "y": 1000, "m": 10, "k": 4, "H": 306, "A": 384, "dfn": 50, "fat": 41, "st": 11, "sp": 23, "fe": 37, "money": 3382, "kind": "mail", "act": "郵便"}, {"w": 28, "y": 1000, "m": 11, "k": 1, "H": 311, "A": 396, "dfn": 46, "fat": 74, "st": 10, "sp": 26, "fe": 37, "money": 3221, "kind": "mail", "act": "郵便", "feed": "ニクもどき"}, {"w": 29, "y": 1000, "m": 11, "k": 2, "H": 311, "A": 396, "dfn": 46, "fat": 19, "st": 3, "sp": 26, "fe": 38, "money": 3221, "kind": "rest", "act": "休養"}, {"w": 30, "y": 1000, "m": 11, "k": 3, "H": 316, "A": 408, "dfn": 42, "fat": 52, "st": 13, "sp": 27, "fe": 39, "money": 3362, "kind": "mail", "act": "郵便"}, {"w": 31, "y": 1000, "m": 11, "k": 4, "H": 316, "A": 408, "dfn": 42, "fat": 0, "st": 6, "sp": 29, "fe": 39, "money": 3362, "kind": "rest", "act": "休養"}, {"w": 32, "y": 1000, "m": 12, "k": 1, "H": 321, "A": 420, "dfn": 39, "fat": 33, "st": 8, "sp": 33, "fe": 39, "money": 3203, "kind": "mail", "act": "郵便", "feed": "ニクもどき"}, {"w": 33, "y": 1000, "m": 12, "k": 2, "H": 327, "A": 433, "dfn": 35, "fat": 66, "st": 16, "sp": 34, "fe": 40, "money": 3345, "kind": "mail", "act": "郵便"}, {"w": 34, "y": 1000, "m": 12, "k": 3, "H": 327, "A": 433, "dfn": 35, "fat": 11, "st": 8, "sp": 34, "fe": 41, "money": 3345, "kind": "rest", "act": "休養"}, {"w": 35, "y": 1000, "m": 12, "k": 4, "H": 332, "A": 445, "dfn": 31, "fat": 44, "st": 17, "sp": 34, "fe": 42, "money": 3487, "kind": "mail", "act": "郵便"}, {"w": 36, "y": 1001, "m": 1, "k": 1, "H": 337, "A": 458, "dfn": 27, "fat": 77, "st": 15, "sp": 38, "fe": 42, "money": 3330, "kind": "mail", "act": "郵便", "feed": "ニクもどき"}, {"w": 37, "y": 1001, "m": 1, "k": 2, "H": 337, "A": 458, "dfn": 27, "fat": 22, "st": 7, "sp": 38, "fe": 43, "money": 3330, "kind": "rest", "act": "休養"}, {"w": 38, "y": 1001, "m": 1, "k": 3, "H": 342, "A": 470, "dfn": 23, "fat": 55, "st": 15, "sp": 39, "fe": 44, "money": 3474, "kind": "mail", "act": "郵便"}, {"w": 39, "y": 1001, "m": 1, "k": 4, "H": 342, "A": 470, "dfn": 23, "fat": 0, "st": 7, "sp": 41, "fe": 44, "money": 3474, "kind": "rest", "act": "休養"}, {"w": 40, "y": 1001, "m": 2, "k": 1, "H": 348, "A": 483, "dfn": 20, "fat": 33, "st": 8, "sp": 45, "fe": 44, "money": 3318, "kind": "mail", "act": "郵便", "feed": "ニクもどき"}, {"w": 41, "y": 1001, "m": 2, "k": 2, "H": 353, "A": 496, "dfn": 16, "fat": 66, "st": 16, "sp": 45, "fe": 44, "money": 3465, "kind": "mail", "act": "郵便"}, {"w": 42, "y": 1001, "m": 2, "k": 3, "H": 353, "A": 496, "dfn": 16, "fat": 11, "st": 8, "sp": 45, "fe": 45, "money": 3465, "kind": "rest", "act": "休養"}, {"w": 43, "y": 1001, "m": 2, "k": 4, "H": 359, "A": 509, "dfn": 12, "fat": 44, "st": 16, "sp": 46, "fe": 46, "money": 3612, "kind": "mail", "act": "郵便"}, {"w": 44, "y": 1001, "m": 3, "k": 1, "H": 365, "A": 522, "dfn": 8, "fat": 77, "st": 14, "sp": 50, "fe": 46, "money": 3459, "kind": "mail", "act": "郵便", "feed": "ニクもどき"}, {"w": 45, "y": 1001, "m": 3, "k": 2, "H": 365, "A": 522, "dfn": 8, "fat": 22, "st": 6, "sp": 50, "fe": 47, "money": 3459, "kind": "rest", "act": "休養"}, {"w": 46, "y": 1001, "m": 3, "k": 3, "H": 370, "A": 535, "dfn": 4, "fat": 55, "st": 14, "sp": 51, "fe": 47, "money": 3607, "kind": "mail", "act": "郵便"}, {"w": 47, "y": 1001, "m": 3, "k": 4, "H": 370, "A": 535, "dfn": 4, "fat": 85, "st": 10, "sp": 41, "fe": 62, "money": 5107, "kind": "cup", "act": "D 公式", "key": "D", "p": 84, "note": "", "goal": "10:30", "opp": [{"n": "カッチュウサウル", "t": "", "h": 83, "sp": false, "s": "前に出る"}, {"n": "トウテツ", "t": "", "h": 75, "sp": false, "s": "前に出る"}, {"n": "ガンバ", "t": "", "h": 81, "sp": false, "s": "前に出る"}, {"n": "ゴーレム", "t": "", "h": 86, "sp": false, "s": "前に出る"}, {"n": "ブラックディノ", "t": "", "h": 82, "sp": false, "s": "前に出る"}], "yn": ["優勝したらほめない"]}, {"w": 48, "y": 1001, "m": 4, "k": 1, "H": 370, "A": 535, "dfn": 4, "fat": 30, "st": 0, "sp": 44, "fe": 63, "money": 4807, "kind": "rest", "act": "休養", "feed": "ニクもどき"}, {"w": 49, "y": 1001, "m": 4, "k": 2, "H": 376, "A": 549, "dfn": 1, "fat": 63, "st": 9, "sp": 45, "fe": 63, "money": 4957, "kind": "mail", "act": "郵便"}, {"w": 50, "y": 1001, "m": 4, "k": 3, "H": 376, "A": 549, "dfn": 1, "fat": 8, "st": 2, "sp": 45, "fe": 64, "money": 4957, "kind": "rest", "act": "休養"}, {"w": 51, "y": 1001, "m": 4, "k": 4, "H": 382, "A": 563, "dfn": 1, "fat": 41, "st": 11, "sp": 46, "fe": 64, "money": 5107, "kind": "mail", "act": "郵便"}, {"w": 52, "y": 1001, "m": 5, "k": 1, "H": 394, "A": 563, "dfn": 1, "fat": 58, "st": 6, "sp": 50, "fe": 64, "money": 2807, "kind": "train", "act": "修行 Tonga", "tw": 1, "feed": "ニクもどき"}, {"w": 53, "y": 1001, "m": 5, "k": 2, "H": 405, "A": 563, "dfn": 1, "fat": 75, "st": 11, "sp": 51, "fe": 64, "money": 2807, "kind": "train", "act": "修行 Tonga", "tw": 2}, {"w": 54, "y": 1001, "m": 5, "k": 3, "H": 417, "A": 563, "dfn": 1, "fat": 92, "st": 16, "sp": 49, "fe": 66, "money": 2807, "kind": "train", "act": "修行 Tonga", "tw": 3}, {"w": 55, "y": 1001, "m": 5, "k": 4, "H": 429, "A": 563, "dfn": 1, "fat": 100, "st": 30, "sp": 64, "fe": 73, "money": 2807, "kind": "train", "act": "修行 Tonga", "tw": 4, "learn": ["命中1"]}, {"w": 56, "y": 1001, "m": 6, "k": 1, "H": 429, "A": 563, "dfn": 1, "fat": 45, "st": 12, "sp": 67, "fe": 76, "money": 2507, "kind": "rest", "act": "休養", "feed": "ニクもどき", "risk": ["週の初めに病気の恐れ 16%"]}, {"w": 57, "y": 1001, "m": 6, "k": 2, "H": 429, "A": 563, "dfn": 1, "fat": 0, "st": 4, "sp": 69, "fe": 76, "money": 2507, "kind": "rest", "act": "休養"}, {"w": 58, "y": 1001, "m": 6, "k": 3, "H": 435, "A": 577, "dfn": 1, "fat": 33, "st": 12, "sp": 70, "fe": 76, "money": 2657, "kind": "mail", "act": "郵便"}, {"w": 59, "y": 1001, "m": 6, "k": 4, "H": 442, "A": 591, "dfn": 1, "fat": 66, "st": 20, "sp": 71, "fe": 76, "money": 2807, "kind": "mail", "act": "郵便"}, {"w": 60, "y": 1001, "m": 7, "k": 1, "H": 442, "A": 591, "dfn": 1, "fat": 11, "st": 2, "sp": 74, "fe": 77, "money": 2507, "kind": "rest", "act": "休養", "feed": "ニクもどき"}, {"w": 61, "y": 1001, "m": 7, "k": 2, "H": 442, "A": 605, "dfn": 1, "fat": 28, "st": 6, "sp": 75, "fe": 77, "money": 507, "kind": "train", "act": "修行 Barees", "tw": 1}, {"w": 62, "y": 1001, "m": 7, "k": 3, "H": 442, "A": 619, "dfn": 1, "fat": 45, "st": 10, "sp": 76, "fe": 77, "money": 507, "kind": "train", "act": "修行 Barees", "tw": 2}, {"w": 63, "y": 1001, "m": 7, "k": 4, "H": 442, "A": 634, "dfn": 1, "fat": 62, "st": 14, "sp": 77, "fe": 77, "money": 507, "kind": "train", "act": "修行 Barees", "tw": 3}, {"w": 64, "y": 1001, "m": 8, "k": 1, "H": 442, "A": 648, "dfn": 1, "fat": 79, "st": 18, "sp": 96, "fe": 78, "money": 507, "kind": "train", "act": "修行 Barees", "tw": 4, "learn": ["Gダウン1"]}, {"w": 65, "y": 1001, "m": 8, "k": 2, "H": 442, "A": 648, "dfn": 1, "fat": 24, "st": 10, "sp": 96, "fe": 79, "money": 507, "kind": "rest", "act": "休養"}, {"w": 66, "y": 1001, "m": 8, "k": 3, "H": 448, "A": 662, "dfn": 1, "fat": 57, "st": 18, "sp": 97, "fe": 79, "money": 657, "kind": "mail", "act": "郵便"}, {"w": 67, "y": 1001, "m": 8, "k": 4, "H": 448, "A": 662, "dfn": 1, "fat": 2, "st": 10, "sp": 99, "fe": 79, "money": 657, "kind": "rest", "act": "休養"}, {"w": 68, "y": 1001, "m": 9, "k": 1, "H": 454, "A": 676, "dfn": 1, "fat": 35, "st": 18, "sp": 100, "fe": 79, "money": 707, "kind": "mail", "act": "郵便", "feed": "サカナもどき"}, {"w": 69, "y": 1001, "m": 9, "k": 2, "H": 460, "A": 691, "dfn": 1, "fat": 68, "st": 26, "sp": 100, "fe": 79, "money": 857, "kind": "mail", "act": "郵便"}, {"w": 70, "y": 1001, "m": 9, "k": 3, "H": 460, "A": 691, "dfn": 1, "fat": 13, "st": 18, "sp": 100, "fe": 80, "money": 857, "kind": "rest", "act": "休養"}, {"w": 71, "y": 1001, "m": 9, "k": 4, "H": 460, "A": 691, "dfn": 1, "fat": 43, "st": 20, "sp": 80, "fe": 100, "money": 3557, "kind": "cup", "act": "C 公式", "key": "C", "p": 77, "note": "", "goal": "15:40", "opp": [{"n": "ムシメ", "t": "", "h": 95, "sp": false, "s": "前に出る"}, {"n": "アンキロックス", "t": "", "h": 92, "sp": false, "s": "前に出る"}, {"n": "ハムライガー", "t": "", "h": 82, "sp": false, "s": "前に出る"}, {"n": "タイタン", "t": "", "h": 95, "sp": false, "s": "前に出る"}, {"n": "リーフ", "t": "", "h": 81, "sp": false, "s": "前に出る"}, {"n": "ピンキー", "t": "負けたら降参", "h": 68, "sp": false, "s": "前に出る"}, {"n": "ゲル", "t": "2回", "h": 95, "sp": false, "s": "前に出る"}], "yn": ["優勝したらほめない"]}, {"w": 72, "y": 1001, "m": 10, "k": 1, "H": 466, "A": 706, "dfn": 1, "fat": 76, "st": 20, "sp": 84, "fe": 100, "money": 3407, "kind": "mail", "act": "郵便", "feed": "ニクもどき"}, {"w": 73, "y": 1001, "m": 10, "k": 2, "H": 466, "A": 706, "dfn": 1, "fat": 21, "st": 13, "sp": 84, "fe": 100, "money": 3407, "kind": "rest", "act": "休養"}, {"w": 74, "y": 1001, "m": 10, "k": 3, "H": 473, "A": 721, "dfn": 1, "fat": 54, "st": 22, "sp": 85, "fe": 100, "money": 3557, "kind": "mail", "act": "郵便"}, {"w": 75, "y": 1001, "m": 10, "k": 4, "H": 473, "A": 721, "dfn": 1, "fat": 0, "st": 15, "sp": 87, "fe": 100, "money": 3557, "kind": "rest", "act": "休養"}, {"w": 76, "y": 1001, "m": 11, "k": 1, "H": 479, "A": 736, "dfn": 1, "fat": 33, "st": 14, "sp": 91, "fe": 100, "money": 3407, "kind": "mail", "act": "郵便", "feed": "ニクもどき"}, {"w": 77, "y": 1001, "m": 11, "k": 2, "H": 486, "A": 751, "dfn": 1, "fat": 66, "st": 22, "sp": 92, "fe": 100, "money": 3557, "kind": "mail", "act": "郵便"}, {"w": 78, "y": 1001, "m": 11, "k": 3, "H": 486, "A": 751, "dfn": 1, "fat": 11, "st": 14, "sp": 92, "fe": 100, "money": 3557, "kind": "rest", "act": "休養"}, {"w": 79, "y": 1001, "m": 11, "k": 4, "H": 492, "A": 766, "dfn": 1, "fat": 44, "st": 22, "sp": 93, "fe": 100, "money": 3707, "kind": "mail", "act": "郵便"}, {"w": 80, "y": 1001, "m": 12, "k": 1, "H": 499, "A": 781, "dfn": 1, "fat": 77, "st": 20, "sp": 97, "fe": 100, "money": 3557, "kind": "mail", "act": "郵便", "feed": "ニクもどき"}, {"w": 81, "y": 1001, "m": 12, "k": 2, "H": 499, "A": 781, "dfn": 1, "fat": 22, "st": 12, "sp": 97, "fe": 100, "money": 3557, "kind": "rest", "act": "休養"}, {"w": 82, "y": 1001, "m": 12, "k": 3, "H": 506, "A": 796, "dfn": 1, "fat": 55, "st": 20, "sp": 98, "fe": 100, "money": 3707, "kind": "mail", "act": "郵便"}, {"w": 83, "y": 1001, "m": 12, "k": 4, "H": 506, "A": 796, "dfn": 1, "fat": 85, "st": 0, "sp": 100, "fe": 100, "money": 7407, "kind": "cup", "act": "B 公式", "key": "B", "p": 94, "note": "ミントは棄権（決定戦で当たることはある）", "goal": "19:30", "opp": [{"n": "ピンクジャム", "t": "", "h": 92, "sp": false, "s": "前に出る"}, {"n": "アメンホテプ", "t": "", "h": 98, "sp": false, "s": "待つ"}, {"n": "ミント", "t": "棄権", "h": null, "sp": true, "s": null}, {"n": "ワーム", "t": "", "h": 99, "sp": false, "s": "前に出る"}, {"n": "プラムラー", "t": "", "h": 98, "sp": false, "s": "待つ"}, {"n": "ベニシャクトリ", "t": "", "h": 95, "sp": false, "s": "待つ"}, {"n": "ハム", "t": "", "h": 82, "sp": false, "s": "前に出る"}], "yn": ["優勝したらほめる"]}, {"w": 84, "y": 1002, "m": 1, "k": 1, "H": 506, "A": 796, "dfn": 1, "fat": 30, "st": 0, "sp": 100, "fe": 100, "money": 7107, "kind": "rest", "act": "休養", "feed": "ニクもどき"}, {"w": 85, "y": 1002, "m": 1, "k": 2, "H": 512, "A": 811, "dfn": 1, "fat": 63, "st": 8, "sp": 100, "fe": 100, "money": 7257, "kind": "mail", "act": "郵便", "ev": ["探検の誘いは 断る"]}, {"w": 86, "y": 1002, "m": 1, "k": 3, "H": 512, "A": 811, "dfn": 1, "fat": 8, "st": 0, "sp": 100, "fe": 100, "money": 7257, "kind": "rest", "act": "休養"}, {"w": 87, "y": 1002, "m": 1, "k": 4, "H": 512, "A": 826, "dfn": 1, "fat": 25, "st": 4, "sp": 100, "fe": 100, "money": 5257, "kind": "train", "act": "修行 Barees", "tw": 1}, {"w": 88, "y": 1002, "m": 2, "k": 1, "H": 512, "A": 841, "dfn": 1, "fat": 42, "st": 8, "sp": 100, "fe": 100, "money": 5257, "kind": "train", "act": "修行 Barees", "tw": 2}, {"w": 89, "y": 1002, "m": 2, "k": 2, "H": 512, "A": 856, "dfn": 1, "fat": 59, "st": 12, "sp": 100, "fe": 100, "money": 5257, "kind": "train", "act": "修行 Barees", "tw": 3}, {"w": 90, "y": 1002, "m": 2, "k": 3, "H": 512, "A": 871, "dfn": 1, "fat": 76, "st": 16, "sp": 100, "fe": 100, "money": 5257, "kind": "train", "act": "修行 Barees", "tw": 4, "learn": ["殺虫剤"]}, {"w": 91, "y": 1002, "m": 2, "k": 4, "H": 512, "A": 871, "dfn": 1, "fat": 21, "st": 8, "sp": 100, "fe": 100, "money": 5257, "kind": "rest", "act": "休養"}, {"w": 92, "y": 1002, "m": 3, "k": 1, "H": 519, "A": 886, "dfn": 1, "fat": 54, "st": 16, "sp": 100, "fe": 100, "money": 5307, "kind": "mail", "act": "郵便", "feed": "サカナもどき"}, {"w": 93, "y": 1002, "m": 3, "k": 2, "H": 519, "A": 886, "dfn": 1, "fat": 0, "st": 8, "sp": 100, "fe": 100, "money": 5307, "kind": "rest", "act": "休養"}, {"w": 94, "y": 1002, "m": 3, "k": 3, "H": 525, "A": 901, "dfn": 1, "fat": 33, "st": 16, "sp": 100, "fe": 100, "money": 5457, "kind": "mail", "act": "郵便"}, {"w": 95, "y": 1002, "m": 3, "k": 4, "H": 525, "A": 901, "dfn": 1, "fat": 63, "st": 0, "sp": 100, "fe": 100, "money": 10157, "kind": "cup", "act": "A 公式", "key": "A", "p": 95, "note": "1戦目のピクシーに負けたらすぐロード", "goal": "23:10", "opp": [{"n": "ピクシー", "t": "", "h": 53, "sp": false, "s": "前に出る"}, {"n": "ガリ", "t": "", "h": 99, "sp": false, "s": "待つ"}, {"n": "マグナビートル", "t": "", "h": 99, "sp": false, "s": "待つ"}, {"n": "プラント", "t": "", "h": 96, "sp": false, "s": "待つ"}, {"n": "ザザムワーム", "t": "", "h": 99, "sp": false, "s": "待つ"}, {"n": "パルスコーン", "t": "2発外したら降参して続ける", "h": 56, "sp": false, "s": "前に出る"}, {"n": "モノリス", "t": "", "h": 98, "sp": false, "s": "待つ"}], "yn": ["優勝したらほめる"]}, {"w": 96, "y": 1002, "m": 4, "k": 1, "H": 525, "A": 901, "dfn": 1, "fat": 8, "st": 0, "sp": 100, "fe": 100, "money": 10057, "kind": "rest", "act": "休養", "feed": "サカナもどき"}, {"w": 97, "y": 1002, "m": 4, "k": 2, "H": 538, "A": 901, "dfn": 1, "fat": 25, "st": 4, "sp": 100, "fe": 100, "money": 8057, "kind": "train", "act": "修行 Tonga", "tw": 1}, {"w": 98, "y": 1002, "m": 4, "k": 3, "H": 551, "A": 901, "dfn": 1, "fat": 42, "st": 8, "sp": 100, "fe": 100, "money": 8057, "kind": "train", "act": "修行 Tonga", "tw": 2}, {"w": 99, "y": 1002, "m": 4, "k": 4, "H": 564, "A": 901, "dfn": 1, "fat": 59, "st": 12, "sp": 100, "fe": 100, "money": 8057, "kind": "train", "act": "修行 Tonga", "tw": 3}, {"w": 100, "y": 1002, "m": 5, "k": 1, "H": 577, "A": 901, "dfn": 1, "fat": 76, "st": 16, "sp": 100, "fe": 100, "money": 8057, "kind": "train", "act": "修行 Tonga", "tw": 4, "learn": ["命中2"]}, {"w": 101, "y": 1002, "m": 5, "k": 2, "H": 577, "A": 901, "dfn": 1, "fat": 21, "st": 8, "sp": 100, "fe": 100, "money": 8057, "kind": "rest", "act": "休養"}, {"w": 102, "y": 1002, "m": 5, "k": 3, "H": 590, "A": 901, "dfn": 1, "fat": 38, "st": 12, "sp": 100, "fe": 100, "money": 6057, "kind": "train", "act": "修行 Tonga", "tw": 1}, {"w": 103, "y": 1002, "m": 5, "k": 4, "H": 603, "A": 901, "dfn": 1, "fat": 55, "st": 16, "sp": 100, "fe": 100, "money": 6057, "kind": "train", "act": "修行 Tonga", "tw": 2}, {"w": 104, "y": 1002, "m": 6, "k": 1, "H": 616, "A": 901, "dfn": 1, "fat": 72, "st": 20, "sp": 100, "fe": 100, "money": 6057, "kind": "train", "act": "修行 Tonga", "tw": 3}, {"w": 105, "y": 1002, "m": 6, "k": 2, "H": 629, "A": 901, "dfn": 1, "fat": 89, "st": 24, "sp": 98, "fe": 100, "money": 6057, "kind": "train", "act": "修行 Tonga", "tw": 4}, {"w": 106, "y": 1002, "m": 6, "k": 3, "H": 629, "A": 901, "dfn": 1, "fat": 34, "st": 16, "sp": 98, "fe": 100, "money": 6057, "kind": "rest", "act": "休養", "risk": ["週の初めに病気の恐れ 12%"]}, {"w": 107, "y": 1002, "m": 6, "k": 4, "H": 629, "A": 901, "dfn": 1, "fat": 64, "st": 0, "sp": 100, "fe": 100, "money": 11757, "kind": "cup", "act": "S 公式", "key": "S", "p": 64, "note": "マグマグミは棄権（決定戦で当たることはある）", "goal": "26:50", "opp": [{"n": "ヴァージアハピ", "t": "", "h": 81, "sp": false, "s": "待つ"}, {"n": "ヒトツメオウジ", "t": "", "h": 92, "sp": false, "s": "待つ"}, {"n": "ナーガ", "t": "", "h": 99, "sp": false, "s": "前に出る"}, {"n": "スエコ", "t": "", "h": 99, "sp": false, "s": "待つ"}, {"n": "バロックス", "t": "", "h": 79, "sp": false, "s": "前に出る"}, {"n": "マグマグミ", "t": "棄権", "h": null, "sp": true, "s": null}, {"n": "ブルーマウンテン", "t": "", "h": 94, "sp": false, "s": "待つ"}], "yn": ["優勝したらほめる"]}, {"w": 108, "y": 1002, "m": 7, "k": 1, "H": 629, "A": 901, "dfn": 1, "fat": 9, "st": 0, "sp": 100, "fe": 100, "money": 11657, "kind": "rest", "act": "休養", "feed": "サカナもどき"}, {"w": 109, "y": 1002, "m": 7, "k": 2, "H": 642, "A": 901, "dfn": 1, "fat": 26, "st": 4, "sp": 100, "fe": 100, "money": 9657, "kind": "train", "act": "修行 Tonga", "tw": 1}, {"w": 110, "y": 1002, "m": 7, "k": 3, "H": 655, "A": 901, "dfn": 1, "fat": 43, "st": 8, "sp": 100, "fe": 100, "money": 9657, "kind": "train", "act": "修行 Tonga", "tw": 2}, {"w": 111, "y": 1002, "m": 7, "k": 4, "H": 668, "A": 901, "dfn": 1, "fat": 60, "st": 12, "sp": 100, "fe": 100, "money": 9657, "kind": "train", "act": "修行 Tonga", "tw": 3}, {"w": 112, "y": 1002, "m": 8, "k": 1, "H": 681, "A": 901, "dfn": 1, "fat": 77, "st": 16, "sp": 99, "fe": 100, "money": 9657, "kind": "train", "act": "修行 Tonga", "tw": 4}, {"w": 113, "y": 1002, "m": 8, "k": 2, "H": 681, "A": 901, "dfn": 1, "fat": 22, "st": 8, "sp": 99, "fe": 100, "money": 9657, "kind": "rest", "act": "休養"}, {"w": 114, "y": 1002, "m": 8, "k": 3, "H": 681, "A": 901, "dfn": 1, "fat": 0, "st": 0, "sp": 100, "fe": 99, "money": 9657, "kind": "rest", "act": "休養"}, {"w": 115, "y": 1002, "m": 8, "k": 4, "H": 694, "A": 901, "dfn": 1, "fat": 17, "st": 4, "sp": 100, "fe": 99, "money": 7657, "kind": "train", "act": "修行 Tonga", "tw": 1, "ev": ["かしこさ 900 未満なら Barees に変更"]}, {"w": 116, "y": 1002, "m": 9, "k": 1, "H": 707, "A": 901, "dfn": 1, "fat": 34, "st": 8, "sp": 100, "fe": 99, "money": 7657, "kind": "train", "act": "修行 Tonga", "tw": 2}, {"w": 117, "y": 1002, "m": 9, "k": 2, "H": 720, "A": 901, "dfn": 1, "fat": 51, "st": 12, "sp": 100, "fe": 99, "money": 7657, "kind": "train", "act": "修行 Tonga", "tw": 3}, {"w": 118, "y": 1002, "m": 9, "k": 3, "H": 733, "A": 901, "dfn": 1, "fat": 68, "st": 16, "sp": 100, "fe": 99, "money": 7657, "kind": "train", "act": "修行 Tonga", "tw": 4}, {"w": 119, "y": 1002, "m": 9, "k": 4, "H": 733, "A": 901, "dfn": 1, "fat": 13, "st": 8, "sp": 100, "fe": 100, "money": 7657, "kind": "rest", "act": "休養"}, {"w": 120, "y": 1002, "m": 10, "k": 1, "H": 733, "A": 901, "dfn": 1, "fat": 0, "st": 0, "sp": 100, "fe": 98, "money": 7557, "kind": "rest", "act": "休養", "feed": "サカナもどき"}, {"w": 121, "y": 1002, "m": 10, "k": 2, "H": 746, "A": 901, "dfn": 1, "fat": 17, "st": 4, "sp": 100, "fe": 98, "money": 5557, "kind": "train", "act": "修行 Tonga", "tw": 1}, {"w": 122, "y": 1002, "m": 10, "k": 3, "H": 759, "A": 901, "dfn": 1, "fat": 34, "st": 8, "sp": 100, "fe": 98, "money": 5557, "kind": "train", "act": "修行 Tonga", "tw": 2}, {"w": 123, "y": 1002, "m": 10, "k": 4, "H": 772, "A": 901, "dfn": 1, "fat": 51, "st": 12, "sp": 100, "fe": 98, "money": 5557, "kind": "train", "act": "修行 Tonga", "tw": 3}, {"w": 124, "y": 1002, "m": 11, "k": 1, "H": 785, "A": 901, "dfn": 1, "fat": 68, "st": 16, "sp": 100, "fe": 98, "money": 5557, "kind": "train", "act": "修行 Tonga", "tw": 4}, {"w": 125, "y": 1002, "m": 11, "k": 2, "H": 785, "A": 901, "dfn": 1, "fat": 13, "st": 8, "sp": 100, "fe": 99, "money": 5557, "kind": "rest", "act": "休養"}, {"w": 126, "y": 1002, "m": 11, "k": 3, "H": 785, "A": 901, "dfn": 1, "fat": 43, "st": 0, "sp": 100, "fe": 99, "money": 15857, "kind": "cup", "act": "ディスク・オブ・ゴールド杯", "key": "DOG", "p": 72, "note": "", "goal": "30:10", "opp": [{"n": "バロックス", "t": "", "h": 99, "sp": false, "s": "前に出る"}, {"n": "マグマグミ", "t": "殺虫剤2回 → 近づいてガッツをためる → 吹き飛ばしで離れてゾウの水でとどめ", "h": null, "sp": true, "s": "待つ"}, {"n": "ウッキー", "t": "バナナを使わせる → 近づいて吹き飛ばしで間合いを取る → ガッツ 99 でゾウの水を連打", "h": null, "sp": true, "s": "前に出る"}], "yn": ["優勝したらほめる"]}, {"w": 127, "y": 1002, "m": 11, "k": 4, "H": 792, "A": 916, "dfn": 1, "fat": 76, "st": 8, "sp": 100, "fe": 99, "money": 16007, "kind": "mail", "act": "郵便"}, {"w": 128, "y": 1002, "m": 12, "k": 1, "H": 792, "A": 916, "dfn": 1, "fat": 21, "st": 0, "sp": 100, "fe": 100, "money": 15907, "kind": "rest", "act": "休養", "feed": "サカナもどき"}, {"w": 129, "y": 1002, "m": 12, "k": 2, "H": 792, "A": 916, "dfn": 1, "fat": 0, "st": 0, "sp": 100, "fe": 99, "money": 15907, "kind": "rest", "act": "休養"}, {"w": 130, "y": 1002, "m": 12, "k": 3, "H": 805, "A": 916, "dfn": 1, "fat": 17, "st": 4, "sp": 100, "fe": 99, "money": 13907, "kind": "train", "act": "修行 Tonga", "tw": 1}, {"w": 131, "y": 1002, "m": 12, "k": 4, "H": 818, "A": 916, "dfn": 1, "fat": 34, "st": 8, "sp": 100, "fe": 99, "money": 13907, "kind": "train", "act": "修行 Tonga", "tw": 2}, {"w": 132, "y": 1003, "m": 1, "k": 1, "H": 831, "A": 916, "dfn": 1, "fat": 51, "st": 12, "sp": 100, "fe": 99, "money": 13907, "kind": "train", "act": "修行 Tonga", "tw": 3}, {"w": 133, "y": 1003, "m": 1, "k": 2, "H": 844, "A": 916, "dfn": 1, "fat": 68, "st": 16, "sp": 100, "fe": 99, "money": 13907, "kind": "train", "act": "修行 Tonga", "tw": 4}, {"w": 134, "y": 1003, "m": 1, "k": 3, "H": 844, "A": 916, "dfn": 1, "fat": 13, "st": 8, "sp": 100, "fe": 100, "money": 13907, "kind": "rest", "act": "休養"}, {"w": 135, "y": 1003, "m": 1, "k": 4, "H": 850, "A": 931, "dfn": 1, "fat": 46, "st": 16, "sp": 100, "fe": 100, "money": 14057, "kind": "mail", "act": "郵便"}, {"w": 136, "y": 1003, "m": 2, "k": 1, "H": 850, "A": 931, "dfn": 1, "fat": 76, "st": 0, "sp": 100, "fe": 100, "money": 24257, "kind": "cup", "act": "オールスター・バトル杯", "key": "ASB", "p": 88, "note": "", "goal": "32:30", "opp": [{"n": "ヴァージアハピ", "t": "", "h": 99, "sp": false, "s": "待つ"}, {"n": "スエコ", "t": "", "h": 99, "sp": false, "s": "待つ"}, {"n": "オメガレックス", "t": "", "h": 73, "sp": false, "s": "前に出る"}], "yn": ["優勝したらほめる"], "feed": "サカナもどき"}, {"w": 137, "y": 1003, "m": 2, "k": 2, "H": 850, "A": 931, "dfn": 1, "fat": 21, "st": 0, "sp": 100, "fe": 100, "money": 24257, "kind": "rest", "act": "休養"}, {"w": 138, "y": 1003, "m": 2, "k": 3, "H": 850, "A": 931, "dfn": 1, "fat": 0, "st": 0, "sp": 100, "fe": 99, "money": 24257, "kind": "rest", "act": "休養"}, {"w": 139, "y": 1003, "m": 2, "k": 4, "H": 863, "A": 931, "dfn": 1, "fat": 17, "st": 4, "sp": 100, "fe": 99, "money": 22257, "kind": "train", "act": "修行 Tonga", "tw": 1}, {"w": 140, "y": 1003, "m": 3, "k": 1, "H": 876, "A": 931, "dfn": 1, "fat": 34, "st": 8, "sp": 100, "fe": 99, "money": 22257, "kind": "train", "act": "修行 Tonga", "tw": 2}, {"w": 141, "y": 1003, "m": 3, "k": 2, "H": 889, "A": 931, "dfn": 1, "fat": 51, "st": 12, "sp": 100, "fe": 99, "money": 22257, "kind": "train", "act": "修行 Tonga", "tw": 3}, {"w": 142, "y": 1003, "m": 3, "k": 3, "H": 901, "A": 931, "dfn": 1, "fat": 68, "st": 16, "sp": 100, "fe": 99, "money": 22257, "kind": "train", "act": "修行 Tonga", "tw": 4}, {"w": 143, "y": 1003, "m": 3, "k": 4, "H": 901, "A": 931, "dfn": 1, "fat": 13, "st": 8, "sp": 100, "fe": 100, "money": 22257, "kind": "rest", "act": "休養"}, {"w": 144, "y": 1003, "m": 4, "k": 1, "H": 901, "A": 931, "dfn": 1, "fat": 0, "st": 0, "sp": 100, "fe": 98, "money": 22157, "kind": "rest", "act": "休養", "feed": "サカナもどき"}, {"w": 145, "y": 1003, "m": 4, "k": 2, "H": 901, "A": 946, "dfn": 1, "fat": 17, "st": 4, "sp": 100, "fe": 98, "money": 20157, "kind": "train", "act": "修行 Barees", "tw": 1, "ev": ["かしこさ 950 以上なら Tonga に変更"]}, {"w": 146, "y": 1003, "m": 4, "k": 3, "H": 901, "A": 961, "dfn": 1, "fat": 34, "st": 8, "sp": 100, "fe": 98, "money": 20157, "kind": "train", "act": "修行 Barees", "tw": 2}, {"w": 147, "y": 1003, "m": 4, "k": 4, "H": 901, "A": 975, "dfn": 1, "fat": 51, "st": 12, "sp": 100, "fe": 98, "money": 20157, "kind": "train", "act": "修行 Barees", "tw": 3}, {"w": 148, "y": 1003, "m": 5, "k": 1, "H": 901, "A": 990, "dfn": 1, "fat": 68, "st": 16, "sp": 100, "fe": 98, "money": 20157, "kind": "train", "act": "修行 Barees", "tw": 4}, {"w": 149, "y": 1003, "m": 5, "k": 2, "H": 901, "A": 990, "dfn": 1, "fat": 13, "st": 8, "sp": 100, "fe": 99, "money": 20157, "kind": "rest", "act": "休養"}, {"w": 150, "y": 1003, "m": 5, "k": 3, "H": 901, "A": 990, "dfn": 1, "fat": 43, "st": 0, "sp": 100, "fe": 99, "money": 30457, "kind": "cup", "act": "マスター・オブ・ブリーディング杯（名人）", "key": "MOB", "p": 95, "note": "", "goal": "34:50", "opp": [{"n": "バロックス", "t": "", "h": 99, "sp": false, "s": "前に出る"}, {"n": "ブルーマウンテン", "t": "", "h": 99, "sp": false, "s": "待つ"}, {"n": "ガデューカ", "t": "2回", "h": 99, "sp": true, "s": "R1 を短く 0.15 秒"}], "yn": ["優勝したらほめる"]}, {"w": 151, "y": 1003, "m": 5, "k": 4, "H": 901, "A": 990, "dfn": 1, "fat": 0, "st": 0, "sp": 100, "fe": 99, "money": 30457, "kind": "rest", "act": "休養", "ev": ["増築の願いは 連打"]}, {"w": 152, "y": 1003, "m": 6, "k": 1, "H": 901, "A": 990, "dfn": 1, "fat": 0, "st": 0, "sp": 100, "fe": 96, "money": 30357, "kind": "rest", "act": "休養", "feed": "サカナもどき"}, {"w": 153, "y": 1003, "m": 6, "k": 2, "H": 901, "A": 990, "dfn": 1, "fat": 0, "st": 0, "sp": 100, "fe": 93, "money": 30357, "kind": "rest", "act": "休養"}, {"w": 154, "y": 1003, "m": 6, "k": 3, "H": 901, "A": 990, "dfn": 1, "fat": 0, "st": 0, "sp": 100, "fe": 90, "money": 30357, "kind": "rest", "act": "休養"}, {"w": 155, "y": 1003, "m": 6, "k": 4, "H": 901, "A": 990, "dfn": 1, "fat": 0, "st": 0, "sp": 100, "fe": 87, "money": 30357, "kind": "rest", "act": "休養"}, {"w": 156, "y": 1003, "m": 7, "k": 1, "H": 901, "A": 990, "dfn": 1, "fat": 0, "st": 0, "sp": 100, "fe": 84, "money": 30257, "kind": "rest", "act": "休養", "feed": "サカナもどき"}, {"w": 157, "y": 1003, "m": 7, "k": 2, "H": 901, "A": 990, "dfn": 1, "fat": 0, "st": 0, "sp": 100, "fe": 81, "money": 30257, "kind": "rest", "act": "休養"}, {"w": 158, "y": 1003, "m": 7, "k": 3, "H": 901, "A": 990, "dfn": 1, "fat": 0, "st": 0, "sp": 100, "fe": 78, "money": 30257, "kind": "rest", "act": "休養"}, {"w": 159, "y": 1003, "m": 7, "k": 4, "H": 901, "A": 990, "dfn": 1, "fat": 0, "st": 0, "sp": 100, "fe": 75, "money": 30257, "kind": "rest", "act": "休養"}, {"w": 160, "y": 1003, "m": 8, "k": 1, "H": 901, "A": 990, "dfn": 1, "fat": 0, "st": 0, "sp": 100, "fe": 72, "money": 30157, "kind": "rest", "act": "休養", "feed": "サカナもどき"}, {"w": 161, "y": 1003, "m": 8, "k": 2, "H": 901, "A": 990, "dfn": 1, "fat": 0, "st": 0, "sp": 100, "fe": 69, "money": 30157, "kind": "rest", "act": "休養"}, {"w": 162, "y": 1003, "m": 8, "k": 3, "H": 901, "A": 990, "dfn": 1, "fat": 30, "st": 0, "sp": 100, "fe": 69, "money": 40457, "kind": "cup", "act": "グレート・モンスターズ杯", "key": "GMC", "p": 98, "note": "", "goal": "36:50", "opp": [{"n": "ナーガ", "t": "", "h": 99, "sp": false, "s": "前に出る"}, {"n": "ヒトツメオウジ", "t": "", "h": 99, "sp": false, "s": "待つ"}, {"n": "ジハード", "t": "殺虫剤", "h": null, "sp": true, "s": "待つ"}], "yn": ["優勝したらほめる"]}]};
+const M = DATA.meta;
+document.getElementById('sub').textContent =
+  `${M.name}、S 公式 ${(r => r ? `${r.y}/${r.m}/${r.k}` : "")(DATA.rows.find(r => r.key === "S"))}。`;
+// 決まりごとは、画面で見えることだけで書く（疲れ・ストレスなどは見えない）
+// 目標のタイム（LiveSplit の .lss から）
+(() => {
+  const cups = DATA.rows.filter(r => r.kind === 'cup' && r.goal);
+  if (!cups.length) return;
+  const sec = s => { const [m, x] = s.split(':').map(Number); return m * 60 + x; };
+  const fmt = v => `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`;
+  let prev = 0, html = '';
+  const line = (name, date, g) => { const v = sec(g); html += `<tr><td>${name}</td><td>${date}</td><td class="t">${g}</td><td class="t">${fmt(v - prev)}</td></tr>`; prev = v; };
+  if (M.fuse_goal) line('合体', '', M.fuse_goal);
+  cups.forEach(r => line(r.key, `${r.y}/${r.m}/${r.k}`, r.goal));
+  document.getElementById('goals-body').innerHTML = html;
+  document.getElementById('goals').hidden = false;
+})();
+const facts = [
+  ...(M.mochi ? [['香り餅', M.mochi]] : []),
+  ['しつけ', M.disc === '固定' ? `郵便を失敗したら叱る。技を覚えたらほめる。優勝は ${M.nopraise.join('・')} 公式ではほめず、ほかはほめる（週の欄にも書いてある）`
+                                : '失敗は叱る、優勝はほめない（恐れが甘やかしを 10 以上上回ったら逆に）'],
+  ['大会の対応の読み方', `番号は当たる順。印の「待つ」は始めに R1 を押さず○の連打だけ、「前に出る」は R1 を押しながら○の連打。` +
+    `作戦の言葉が無い相手は${M.main_tech || 'ゾウの水'} 1 発、「2回」は${M.main_tech || 'ゾウの水'}を 2 回。` +
+    `赤い文字・印は特殊な作戦や操作。「命中」は 1 発目の命中率で、70% 未満は赤。大会のマスの % は優勝率`],
+];
+document.getElementById('facts').innerHTML = facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const shortAct = r => r.kind === 'cup' && r.key.length > 1 ? r.key : r.act;
+function cell(r) {
+  if (!r) return '<td></td>';
+  let tags = '';
+  if (r.risk) tags += r.risk.map(t => `<span class="tag risk">${esc(t)}</span>`).join('');
+  if (r.ev) tags += r.ev.map(t => `<span class="tag learn">${esc(t)}</span>`).join('');
+  if (r.feed) tags += `<span class="tag feed ${r.feed === 'サカナもどき' ? 'fish' : 'meat'}">${r.feed}</span>`;
+  if (r.tw) tags += `<span class="tag">${r.tw}/4</span>`;
+  if (r.yn) tags += r.yn.map(t => `<span class="tag yn">${esc(t)}</span>`).join('');
+  if (r.learn) tags += r.learn.map(t => `<span class="tag learn">${esc(t)} を覚えた</span>`).join('');
+  const pct = r.p != null ? `<span class="pct${r.p < 80 ? ' low' : ''}">優勝率 ${r.p}%</span>` : '';
+  return `<td class="wk k-${r.kind}">` +
+    `<span class="act">${esc(shortAct(r))}</span>${pct}<span class="num">${r.H}/${r.A}</span>` +
+    (tags ? `<div class="tags">${tags}</div>` : '') + '</td>';
+}
+const MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];   // 英語版の画面の月
+function render() {
+  const byMonth = new Map();
+  for (const r of DATA.rows) {
+    const k = `${r.y}/${r.m}`;
+    if (!byMonth.has(k)) byMonth.set(k, {y: r.y, m: r.m, wk: []});
+    byMonth.get(k).wk[r.k] = r;
+  }
+  let html = '', lastY = null;
+  for (const {y, m, wk} of byMonth.values()) {
+    html += `<tr class="${lastY !== null && y !== lastY ? 'y1' : ''}"><td class="mo"><b>${m}月/${MON_EN[m - 1]}</b>${y}</td>${[1, 2, 3, 4].map(k => cell(wk[k])).join('')}</tr>`;
+    lastY = y;
+    for (const r of wk.filter(r => r && r.kind === 'cup')) {
+      const opp = r.opp.map((o, i) => `<li><span class="no">${i + 1}</span><span class="on">${esc(o.n)}</span>${o.s ? `<span class="st ${o.s === '待つ' ? 'wait' : o.s === '前に出る' ? 'go' : 'spm'}">${esc(o.s)}</span>` : ''}<span class="ot${o.sp ? ' sp' : ''}">${esc(o.t)}</span>` +
+        (o.h == null ? '' : `<span class="pct${o.h < 70 ? ' low' : ''}">命中 ${o.h}%</span>`) + '</li>').join('');
+      html += `<tr class="detail"><td class="dl">対応</td><td colspan="4"><b>${esc(r.act)}</b>${r.note ? `<span class="note">${esc(r.note)}</span>` : ''}<ul class="opp">${opp}</ul></td></tr>`;
+    }
+  }
+  document.getElementById('cal').innerHTML = html;
+}
+render();
+</script>
+</body>
+</html>
